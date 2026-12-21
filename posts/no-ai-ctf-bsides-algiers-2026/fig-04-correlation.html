@@ -1,0 +1,33 @@
+<figure class="fig viz">
+  <div class="viz-body" role="img" aria-label="Diagram of two ways to associate challenge-side observations with a team. Shared-service correlation: a gateway connection log and an application request log are joined into a candidate client attribution. Per-team instance reconstruction: an instance creation request, a worker lifecycle log and a tracker snapshot are combined into a historical instance-to-team map. Both results are combined with traffic and submission records to produce team-level chronological evidence. Ambiguous matches are marked as requiring corroboration.">
+    <div class="tracks">
+      <div class="track">
+        <p class="cap">shared-service correlation</p>
+        <ul class="plus" style="margin-top:auto">
+          <li><span class="node">gateway connection log</span></li>
+          <li><span class="node">application request log</span></li>
+        </ul>
+        <div class="down" style="margin-top:0">&darr;</div>
+        <div class="node" style="margin-bottom:auto">candidate client attribution</div>
+      </div>
+      <div class="track">
+        <p class="cap">per-team instance reconstruction</p>
+        <ul class="plus">
+          <li><span class="node">instance creation request</span></li>
+          <li><span class="node">worker lifecycle log</span></li>
+          <li><span class="node">tracker snapshot</span></li>
+        </ul>
+        <div class="down">&darr;</div>
+        <div class="node">historical instance-to-team map</div>
+      </div>
+    </div>
+    <div class="join"></div>
+    <div class="merge">
+      <div class="down">&darr;</div>
+      <div class="node m-wide">+ traffic and submission records</div>
+      <div class="down">&darr;</div>
+      <span class="node dotted m-side">ambiguous matches: requires corroboration</span>
+      <div class="node solid m-wide">team-level chronological evidence</div>
+    </div>
+  </div>
+</figure>

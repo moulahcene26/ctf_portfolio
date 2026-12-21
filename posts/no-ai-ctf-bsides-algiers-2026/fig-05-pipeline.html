@@ -1,0 +1,29 @@
+<figure class="fig viz">
+  <div class="viz-body" role="img" aria-label="Diagram of the investigation workflow. Five inputs feed a black box labeled agentic investigation pipeline, powered by Claude Opus 5.5: CTFd and Warden records, gateway and app logs, packet summaries, instance ownership and lifecycle records, and operator instructions. The pipeline outputs a chronological evidence report, which is a candidate for review. Human review then leads to one of three outcomes: remove, request more context, or take no action. Review feedback returns to the pipeline.">
+    <div class="flow">
+      <p class="cap">inputs</p>
+      <ul class="inputs">
+        <li><span class="node">CTFd and Warden records</span></li>
+        <li><span class="node">gateway and app logs</span></li>
+        <li><span class="node">packet summaries</span></li>
+        <li><span class="node">instance ownership and lifecycle records</span></li>
+        <li><span class="node">operator instructions</span></li>
+      </ul>
+      <div class="down">&darr;</div>
+      <div class="loop">
+        <div class="blackbox"><b>Agentic investigation pipeline</b><span>Powered by Claude Opus 5.5</span></div>
+        <div class="down">&darr;</div>
+        <div class="node">chronological evidence report / candidate for review</div>
+        <div class="down">&darr;</div>
+        <div class="node">human review</div>
+        <span class="loop-label">review feedback</span>
+      </div>
+      <div class="down">&darr;</div>
+      <ul class="outcomes">
+        <li><span class="node">remove</span></li>
+        <li><span class="node">request more context</span></li>
+        <li><span class="node">take no action</span></li>
+      </ul>
+    </div>
+  </div>
+</figure>

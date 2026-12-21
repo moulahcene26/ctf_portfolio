@@ -2,7 +2,8 @@
    md.js - a small hand-written markdown renderer.
    supports: headings, paragraphs, fenced code, inline code, bold,
    italic, strikethrough, links, images, lists, blockquotes, tables,
-   horizontal rules. nothing more; a log does not need more.
+   horizontal rules, and {{name.html}} figure includes. nothing more;
+   a log does not need more.
    ------------------------------------------------------------------ */
 
 function escapeHtml(s) {
@@ -55,7 +56,9 @@ function inlineMd(text, base) {
   return text;
 }
 
-function mdToHtml(src, base) {
+// include(name) is optional: the build passes a reader for html
+// fragments that live next to the post's index.md.
+function mdToHtml(src, base, include) {
   base = base || "";
   const lines = src.replace(/\r\n?/g, "\n").split("\n");
   const out = [];
@@ -100,6 +103,14 @@ function mdToHtml(src, base) {
                "</figure>");
       i++;
       continue;
+    }
+
+    // native figure: a line holding only {{name.html}} inlines that html
+    // fragment as-is (charts/diagrams built from real, theme-aware markup)
+    const inc = line.match(/^\s*\{\{\s*([a-z0-9][a-z0-9._-]*\.html)\s*\}\}\s*$/i);
+    if (inc && typeof include === "function") {
+      const frag = include(inc[1]);
+      if (frag != null) { out.push(String(frag).trim()); i++; continue; }
     }
 
     // heading

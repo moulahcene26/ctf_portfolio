@@ -1,0 +1,36 @@
+<figure class="fig viz">
+  <div class="viz-body" role="img" aria-label="Diagram of three independent traffic paths and their evidence sources. First path: participants reach CTFd through Cloudflare and nginx, backed by the database and instance lifecycle records; the CTFd side provides access logs, Warden events, submissions and worker logs. Second path: participants reach disposable private challenge containers through the per-team instance HAProxy; the instance VM provides connection logs, passive capture and ownership snapshots. Third path: participants reach shared challenge pods and dedicated challenge VMs through the public GKE gateway and HAProxy; these paths provide gateway and application logs, plus passive capture where deployed. Dotted lines show all three sets of evidence being collected into the local investigation pipeline.">
+    <div class="infra">
+      <div class="lane">
+        <ol class="chain">
+          <li><span class="node">participants</span></li>
+          <li><span class="node">Cloudflare</span></li>
+          <li><span class="node">nginx / CTFd</span></li>
+          <li class="wrap"><span class="node">database and instance lifecycle records</span></li>
+        </ol>
+        <p class="tap"><b>CTFd side:</b> access logs, Warden events, submissions and worker logs</p>
+      </div>
+      <div class="lane">
+        <ol class="chain">
+          <li><span class="node">participants</span></li>
+          <li><span class="node">per-team instance HAProxy</span></li>
+          <li class="wrap"><span class="node">disposable private challenge containers</span></li>
+        </ol>
+        <p class="tap"><b>instance VM:</b> connection logs, passive capture, ownership snapshots</p>
+      </div>
+      <div class="lane">
+        <ol class="chain">
+          <li><span class="node">participants</span></li>
+          <li><span class="node">public GKE gateway / HAProxy</span></li>
+          <li><span class="fork"><span class="node">shared challenge pods</span><span class="node">dedicated challenge VMs</span></span></li>
+        </ol>
+        <p class="tap"><b>gateway and dedicated VM paths:</b> gateway/app logs and passive capture where deployed</p>
+      </div>
+      <div class="node solid sink">local investigation pipeline</div>
+    </div>
+    <ul class="keys sep">
+      <li><span>&rarr;</span> challenge traffic</li>
+      <li><i class="k-dot"></i> evidence collection</li>
+    </ul>
+  </div>
+</figure>

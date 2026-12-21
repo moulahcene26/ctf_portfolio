@@ -57,12 +57,20 @@ function renderPost(p, ctx) {
     return null;
   }
   const source = fs.readFileSync(mdPath, "utf8");
-  const body = ctx.md.mdToHtml(source, "");       // images resolve relative to the post dir
+  // {{name.html}} in a post inlines that fragment from the post's own folder
+  const include = name => {
+    const f = path.join(dir, name);
+    if (fs.existsSync(f)) return fs.readFileSync(f, "utf8");
+    console.warn("  ! " + p.slug + ": missing figure " + name);
+    return null;
+  };
+  const body = ctx.md.mdToHtml(source, "", include); // images resolve relative to the post dir
   const rt = ctx.md.readingTime(source);
   const url = SITE + "/posts/" + p.slug + "/";
   const desc = p.summary || "";
   const img = absUrl(p.thumb);
   const tags = p.tags || [];
+  const author = p.author || AUTHOR;              // optional per-post byline
 
   const ld = jsonLd({
     "@context": "https://schema.org",
@@ -71,7 +79,7 @@ function renderPost(p, ctx) {
     description: desc,
     datePublished: p.date,
     dateModified: p.date,
-    author: { "@type": "Person", name: AUTHOR, url: SITE + "/" },
+    author: { "@type": "Person", name: author, url: SITE + "/" },
     publisher: { "@type": "Person", name: AUTHOR },
     mainEntityOfPage: url,
     url: url,
@@ -86,7 +94,7 @@ function renderPost(p, ctx) {
     '<link rel="stylesheet" href="/style.css">',
     '<link rel="icon" href="' + FAVICON + '">',
     '<meta name="description" content="' + esc(desc) + '">',
-    '<meta name="author" content="' + esc(AUTHOR) + '">',
+    '<meta name="author" content="' + esc(author) + '">',
     '<link rel="canonical" href="' + url + '">',
     '<meta property="og:type" content="article">',
     '<meta property="og:site_name" content="' + SITE_NAME + '">',
@@ -106,6 +114,7 @@ function renderPost(p, ctx) {
   ].filter(Boolean).join("\n  ");
 
   const metaLine =
+    (p.author ? "<span>by " + esc(p.author) + "</span>" : "") +
     "<span>" + esc(p.date) + "</span>" +
     "<span>~" + rt + " min read</span>" +
     (tags.length ? '<span class="tags">' + esc(tags.map(t => "#" + t).join(" ")) + "</span>" : "");
@@ -118,6 +127,7 @@ function renderPost(p, ctx) {
     '      <nav class="crumb"><a href="/">&larr; back to the blog</a></nav>\n' +
     '      <header class="post-head">\n' +
     "        <h1>" + esc(p.title) + "</h1>\n" +
+    (p.subtitle ? '        <p class="post-sub">' + esc(p.subtitle) + "</p>\n" : "") +
     '        <div class="post-meta">' + metaLine + "</div>\n" +
     "      </header>\n" +
     '      <article id="content">\n' + body + "\n      </article>\n" +
